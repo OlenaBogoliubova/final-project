@@ -1,0 +1,12 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ai-quality-monitor
+spec:
+  selector:
+    matchLabels:
+      app: ai-quality
+  endpoints:
+    - port: 8000
+      path: /metrics
+      interval: 15s

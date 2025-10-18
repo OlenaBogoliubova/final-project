@@ -1,0 +1,23 @@
+stages:
+  - train
+  - deploy
+
+train-model:
+  stage: train
+  script:
+    - bash model/retrain.sh
+  artifacts:
+    paths:
+      - model/model.pkl
+  only:
+    - main
+  when: manual
+
+deploy:
+  stage: deploy
+  script:
+    - helm upgrade --install ai-quality ./helm
+  environment:
+    name: production
+  only:
+    - main

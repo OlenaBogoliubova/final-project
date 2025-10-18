@@ -1,0 +1,25 @@
+{
+    "dashboard": {
+        "title": "AI Quality Metrics",
+        "panels": [
+            {
+                "type": "graph",
+                "title": "Requests per minute",
+                "targets": [
+                    {
+                        "expr": "rate(api_requests_total[1m])"
+                    }
+                ]
+            },
+            {
+                "type": "graph",
+                "title": "Latency",
+                "targets": [
+                    {
+                        "expr": "histogram_quantile(0.95, sum(rate(api_latency_seconds_bucket[1m])) by (le))"
+                    }
+                ]
+            }
+        ]
+    }
+}

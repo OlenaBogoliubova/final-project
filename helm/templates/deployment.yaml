@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-quality
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-quality
+  template:
+    metadata:
+      labels:
+        app: ai-quality
+    spec:
+      containers:
+      - name: ai-quality
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        ports:
+          - containerPort: 8000
+        envFrom:
+          - configMapRef:
+              name: ai-quality-config

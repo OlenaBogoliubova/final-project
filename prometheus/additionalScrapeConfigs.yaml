@@ -1,0 +1,4 @@
+- job_name: 'ai-quality'
+  metrics_path: /metrics
+  static_configs:
+    - targets: ['ai-quality-service.ai-quality.svc.cluster.local:8000']
